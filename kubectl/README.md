@@ -4,4 +4,4 @@ This image contains the official, unmodified kubectl binary, developed by the Ku
 
 The original source code is available from the [Kubernetes](https://github.com/kubernetes/kubernetes) repository.
 
-The original license is reproduced in [LICENSE](./licences/LICENSE.txt).
+The original license is reproduced in [LICENSE](./licenses/LICENSE.txt).

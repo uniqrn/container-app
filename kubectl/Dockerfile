@@ -7,7 +7,7 @@ WORKDIR /build
 RUN curl -fsSLO "https://dl.k8s.io/release/${VERSION}/bin/linux/${TARGETARCH}/kubectl"
 RUN curl -fsSLO "https://dl.k8s.io/release/${VERSION}/bin/linux/${TARGETARCH}/kubectl.sha256"
 RUN echo "$(cat kubectl.sha256) kubectl" | sha256sum --check
-RUN ldd kubectl
+RUN readelf -d kubectl
 
 
 FROM scratch
