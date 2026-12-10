@@ -1,7 +1,7 @@
 FROM mirror.gcr.io/buildpack-deps:trixie@sha256:e7fa9e45c297f7b752fb6337df32cd744f354b3d7494195e151ece03fdb7e3e8 AS builder
 
 ARG TARGETARCH
-ENV VERSION=v1.36.7
+ARG VERSION=v1.36.7
 
 WORKDIR /build
 RUN curl -fsSLO "https://dl.k8s.io/release/${VERSION}/bin/linux/${TARGETARCH}/kubectl"

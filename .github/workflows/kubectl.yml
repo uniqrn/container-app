@@ -19,14 +19,36 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERSION: 'v1.36.7'
   GHCR_IMAGE: ghcr.io/uniqrn/bin/kubectl
   DOCKERHUB_IMAGE: docker.io/uniqrn/bin-kubectl
 
 jobs:
+  version:
+    name: Resolve version
+    runs-on: ubuntu-26.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: Checkout Dockerfile
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /.github/scripts/read-version.sh
+            /kubectl/Dockerfile
+          sparse-checkout-cone-mode: false
+
+      - name: Read VERSION from Dockerfile
+        id: version
+        run: |
+          set -euo pipefail
+          VERSION=$(.github/scripts/read-version.sh kubectl/Dockerfile)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
+    needs: version
     strategy:
       fail-fast: false
       matrix:
@@ -60,12 +82,12 @@ jobs:
           context: "{{defaultContext}}:kubectl"
           platforms: linux/${{ matrix.arch }}
           build-args: |
-            VERSION=${{ env.VERSION }}
+            VERSION=${{ needs.version.outputs.version }}
           outputs: |
             type=image,"name=${{ env.GHCR_IMAGE }},${{ env.DOCKERHUB_IMAGE }}",push-by-digest=true,name-canonical=true,push=true
           labels: |
             org.opencontainers.image.source=https://github.com/uniqrn/container-app
-            org.opencontainers.image.version=${{ env.VERSION }}
+            org.opencontainers.image.version=${{ needs.version.outputs.version }}
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.licenses=Apache-2.0
             org.opencontainers.image.url=https://github.com/uniqrn/container-app/tree/main/kubectl
@@ -92,7 +114,9 @@ jobs:
   publish:
     name: Publish multi-architecture images
     runs-on: ubuntu-26.04
-    needs: build
+    needs: [version, build]
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
 
     steps:
       - name: Download digests
