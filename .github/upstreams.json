@@ -14,6 +14,21 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "rclone": {
+      "source": {
+        "type": "github-release",
+        "repo": "rclone/rclone"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
