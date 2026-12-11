@@ -1,6 +1,6 @@
 FROM buildpack-deps:trixie AS builder
 
-ARG VERSION=2026.94
+ARG VERSION=2026.95
 
 WORKDIR /build
 RUN git clone --depth 1 -b "DROPBEAR_${VERSION}" https://github.com/mkj/dropbear.git .
