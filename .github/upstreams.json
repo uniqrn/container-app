@@ -18,8 +18,7 @@
     "rclone": {
       "source": {
         "type": "github-release",
-        "repo": "rclone/rclone",
-        "verify_url": "https://downloads.rclone.org/{version}/SHA256SUMS"
+        "repo": "rclone/rclone"
       },
       "versioning": {
         "scheme": "semver",
