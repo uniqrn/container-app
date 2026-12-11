@@ -62,6 +62,21 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "gcrane": {
+      "source": {
+        "type": "github-release",
+        "repo": "google/go-containerregistry"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
