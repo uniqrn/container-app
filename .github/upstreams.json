@@ -77,6 +77,21 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "hugo": {
+      "source": {
+        "type": "github-release",
+        "repo": "gohugoio/hugo"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
