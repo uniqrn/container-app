@@ -2,8 +2,8 @@ name: Track Upstreams
 
 on:
   schedule:
-    # Daily at 03:00 UTC (12:00 JST)
-    - cron: '0 3 * * *'
+    # Daily at 04:52 UTC (13:52 JST)
+    - cron: '52 4 * * *'
   workflow_dispatch:
     inputs:
       app:
