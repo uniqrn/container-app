@@ -14,6 +14,22 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "rclone": {
+      "source": {
+        "type": "github-release",
+        "repo": "rclone/rclone",
+        "verify_url": "https://downloads.rclone.org/{version}/SHA256SUMS"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
