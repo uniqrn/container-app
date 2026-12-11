@@ -46,6 +46,22 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "dropbear": {
+      "source": {
+        "type": "github-tag",
+        "repo": "mkj/dropbear",
+        "tag_prefix": "DROPBEAR_"
+      },
+      "versioning": {
+        "scheme": "calver",
+        "prefix": ""
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
