@@ -29,6 +29,23 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "kubectl": {
+      "source": {
+        "type": "github-release",
+        "repo": "kubernetes/kubernetes",
+        "per_page": 100
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "minor-lag",
+        "minor_lag": 1,
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }

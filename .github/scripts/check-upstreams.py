@@ -249,12 +249,12 @@ def select_candidate(
     cur_nums, _ = cur_parsed
 
     track = policy.get("track", "latest")
-    if track not in ("latest", "major-pin", "minor-pin"):
+    if track not in ("latest", "major-pin", "minor-pin", "minor-lag"):
         raise ValueError(f"Unsupported policy.track: {track}")
     min_age = dt.timedelta(days=float(policy.get("min_age_days", 0)))
     allow_prerelease = bool(policy.get("allow_prerelease", False))
 
-    eligible: list[tuple[tuple[int, ...], Candidate]] = []
+    valid_candidates: list[tuple[tuple[int, ...], Candidate]] = []
     for cand in candidates:
         if not OCI_TAG_RE.match(cand.version):
             continue
@@ -265,13 +265,29 @@ def select_candidate(
         is_pre = cand.prerelease or suffix_pre
         if is_pre and not allow_prerelease:
             continue
+        if now - cand.published_at < min_age:
+            continue
+        valid_candidates.append((cand_nums, cand))
+
+    target_minor: tuple[int, ...] | None = None
+    if track == "minor-lag":
+        minor_lag = int(policy.get("minor_lag", 1))
+        if minor_lag < 0:
+            raise ValueError(f"policy.minor_lag must be >= 0, got {minor_lag}")
+        distinct_minors = sorted({nums[:2] for nums, _ in valid_candidates}, reverse=True)
+        if len(distinct_minors) <= minor_lag:
+            return None
+        target_minor = distinct_minors[minor_lag]
+
+    eligible: list[tuple[tuple[int, ...], Candidate]] = []
+    for cand_nums, cand in valid_candidates:
         if track == "major-pin" and cand_nums[:1] != cur_nums[:1]:
             continue
         if track == "minor-pin" and cand_nums[:2] != cur_nums[:2]:
             continue
-        if cand_nums <= cur_nums:
+        if track == "minor-lag" and cand_nums[:2] != target_minor:
             continue
-        if now - cand.published_at < min_age:
+        if cand_nums <= cur_nums:
             continue
         eligible.append((cand_nums, cand))
 
