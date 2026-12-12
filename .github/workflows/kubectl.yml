@@ -147,10 +147,13 @@ jobs:
           set -euo pipefail
           AMD64=$(cat /tmp/digests/amd64)
           ARM64=$(cat /tmp/digests/arm64)
+          [[ "$VERSION" =~ ^(v[0-9]+\.[0-9]+)\.[0-9]+$ ]]
+          MINOR_VERSION="${BASH_REMATCH[1]}"
 
           for IMAGE in "$GHCR_IMAGE" "$DOCKERHUB_IMAGE"; do
             docker buildx imagetools create \
               --tag "$IMAGE:$VERSION" \
+              --tag "$IMAGE:$MINOR_VERSION" \
               --tag "$IMAGE:latest" \
               "$IMAGE@$AMD64" \
               "$IMAGE@$ARM64"
@@ -158,7 +161,14 @@ jobs:
 
       - name: Inspect published images
         run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^(v[0-9]+\.[0-9]+)\.[0-9]+$ ]]
+          MINOR_VERSION="${BASH_REMATCH[1]}"
           docker buildx imagetools inspect \
             "$GHCR_IMAGE:$VERSION"
           docker buildx imagetools inspect \
+            "$GHCR_IMAGE:$MINOR_VERSION"
+          docker buildx imagetools inspect \
             "$DOCKERHUB_IMAGE:$VERSION"
+          docker buildx imagetools inspect \
+            "$DOCKERHUB_IMAGE:$MINOR_VERSION"
