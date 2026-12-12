@@ -1,7 +1,7 @@
 FROM mirror.gcr.io/buildpack-deps:trixie@sha256:e7fa9e45c297f7b752fb6337df32cd744f354b3d7494195e151ece03fdb7e3e8 AS builder
 
 ARG TARGETARCH
-ARG VERSION=v0.172.1
+ARG VERSION=v0.172.2
 
 WORKDIR /build
 RUN curl -fsSLO "https://github.com/gohugoio/hugo/releases/download/${VERSION}/hugo_${VERSION#v}_linux-${TARGETARCH}.tar.gz"
