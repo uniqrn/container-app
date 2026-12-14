@@ -107,6 +107,21 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "grpcurl": {
+      "source": {
+        "type": "github-release",
+        "repo": "fullstorydev/grpcurl"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
