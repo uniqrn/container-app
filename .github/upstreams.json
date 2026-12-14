@@ -92,6 +92,21 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "manifest-tool": {
+      "source": {
+        "type": "github-release",
+        "repo": "estesp/manifest-tool"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
