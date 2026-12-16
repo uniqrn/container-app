@@ -122,6 +122,21 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "duckdb": {
+      "source": {
+        "type": "github-release",
+        "repo": "duckdb/duckdb"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
