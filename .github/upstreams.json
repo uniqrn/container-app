@@ -152,6 +152,22 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "citrus-limon": {
+      "source": {
+        "type": "github-tag",
+        "repo": "uniqrn/citrus",
+        "tag_prefix": "limon/"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
