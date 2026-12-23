@@ -168,6 +168,23 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "lucasuite": {
+      "source": {
+        "type": "github-tag",
+        "repo": "chumaltd/luca",
+        "tag_prefix": "luca-suite/",
+        "per_page": 50
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
