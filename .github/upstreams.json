@@ -185,6 +185,22 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "luca-jp": {
+      "source": {
+        "type": "github-tag",
+        "repo": "chumaltd/luca-jp",
+        "per_page": 50
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": "v"
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
