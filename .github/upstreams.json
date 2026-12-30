@@ -201,6 +201,36 @@
         "min_age_days": 0
       },
       "delivery": "auto-merge"
+    },
+    "rust-x86_64-unknown-linux": {
+      "source": {
+        "type": "github-release",
+        "repo": "rust-lang/rust"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": ""
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
+    },
+    "rust-aarch64-unknown-linux": {
+      "source": {
+        "type": "github-release",
+        "repo": "rust-lang/rust"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "prefix": ""
+      },
+      "policy": {
+        "track": "latest",
+        "min_age_days": 0
+      },
+      "delivery": "auto-merge"
     }
   }
 }
